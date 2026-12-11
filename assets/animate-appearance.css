@@ -1,0 +1,53 @@
+/*
+ * Animate Appearance
+ * Override these custom properties in your theme to tune the effect.
+ */
+:root {
+	--aa-duration: 0.8s;
+	--aa-distance: 2rem;
+	--aa-stagger: 0.12s;
+	--aa-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Only hide content when JavaScript can reveal it again. */
+@media (scripting: enabled) {
+	.aa-animate--fade-up,
+	.aa-animate--fade-down,
+	.aa-animate--fade-stagger .aa-animate__item {
+		opacity: 0;
+		transition:
+			opacity var(--aa-duration) var(--aa-easing),
+			transform var(--aa-duration) var(--aa-easing);
+	}
+
+	.aa-animate--fade-up,
+	.aa-animate--fade-stagger .aa-animate__item {
+		transform: translate3d(0, var(--aa-distance), 0);
+	}
+
+	.aa-animate--fade-down {
+		transform: translate3d(0, calc(var(--aa-distance) * -1), 0);
+	}
+
+	.aa-animate--fade-stagger .aa-animate__item {
+		transition-delay: calc(var(--aa-index, 0) * var(--aa-stagger));
+	}
+
+	.aa-animate--fade-up.is-visible,
+	.aa-animate--fade-down.is-visible,
+	.aa-animate--fade-stagger .aa-animate__item.is-visible {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Respect users who prefer less motion: fade only, no movement. */
+@media (prefers-reduced-motion: reduce) {
+	.aa-animate--fade-up,
+	.aa-animate--fade-down,
+	.aa-animate--fade-stagger .aa-animate__item {
+		transform: none !important;
+		transition-property: opacity !important;
+		transition-delay: 0s !important;
+	}
+}
